@@ -6,7 +6,9 @@ import (
 	"lockTrace/database"
 	"log"
 	"net/http"
+	"os"
 	"runtime/pprof"
+	"runtime/trace"
 	"strings"
 	"sync"
 	"time"
@@ -144,19 +146,19 @@ func registerDebugHandlers(mux *http.ServeMux) {
 func main() {
 
 	// --- TRACE BAŞLAT ---
-	/*	f, err := os.Create("trace.out")
-		if err != nil {
-			panic(err)
-		}
-		trace.Start(f)
+	f, err := os.Create("trace.out")
+	if err != nil {
+		panic(err)
+	}
+	trace.Start(f)
 
-		// Otomatik durdurma (örnek)
-		go func() {
-			time.Sleep(3 * time.Second)
-			trace.Stop()
-			fmt.Println("TRACE BITTI -> trace.out olustu")
-			os.Exit(0)
-		}()*/
+	// Otomatik durdurma (örnek)
+	go func() {
+		time.Sleep(3 * time.Second)
+		trace.Stop()
+		fmt.Println("TRACE BITTI -> trace.out olustu")
+		os.Exit(0)
+	}()
 
 	// 1) DEBUG HTTP SERVER'I BAŞLAT
 	mux := http.NewServeMux()
